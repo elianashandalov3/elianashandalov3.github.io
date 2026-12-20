@@ -1,0 +1,542 @@
+/* ==========================================================
+   STYLES.CSS: shared styles for every page
+   Sections: 1 Variables | 2 Base | 3 Layout | 4 Header/Nav
+             5 Buttons | 6 Footer | 7 Animation | 8 Landing page
+   ========================================================== */
+
+
+/* ---------- 1. VARIABLES ----------
+   Change a color or font here and it updates everywhere. */
+:root {
+  /* Colors (from your palette) */
+  --bg: #E5C3A4;        /* page background: about 70% pale peach (#F4D1AE) + 30% warm taupe (#C2A28D) */
+  --text: #171717;      /* black body text */
+  --muted: #3D3A36;     /* slightly softer black for nav links */
+  --green: #44554A;     /* dark green: titles, links, borders */
+  --mustard: #D1B26F;   /* accent: buttons, footer links */
+  --taupe: #C2A28D;     /* the shadow block behind the photo */
+  --peach: #F4D1AE;     /* light text on the dark green footer */
+  --line: #B3927C;      /* a darker taupe for thin divider lines, so they show on the peach */
+
+  /* Fonts */
+  --font-display: "Playfair Display", Georgia, serif;   /* your name / page titles */
+  --font-title: "Manrope", Arial, sans-serif;           /* headings, nav, buttons */
+  --font-body: "Quicksand", Arial, sans-serif;          /* all body writing */
+
+  --max-width: 1120px;
+}
+
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.2rem;          /* between the old large (1.3rem) and small (1.125rem) paragraph sizes */
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a {
+  color: var(--green);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease;
+}
+a:hover { color: var(--text); }
+
+/* All titles are dark green. clamp() makes sizes scale smoothly with screen width */
+h1, h2, h3, h4 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+}
+/* h1 (your name, and page titles later) uses the serif display font */
+h1 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1.25em; }
+
+/* Small uppercase label above titles, e.g. "Introduction" */
+.eyebrow {
+  font-family: var(--font-title);
+  font-size: 1.125rem;        /* 1.5x the old 0.75rem */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--green);
+  margin-bottom: 1rem;
+}
+
+/* Accessibility: lets keyboard users jump past the nav */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--green);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  z-index: 200;
+}
+.skip-link:focus { left: 0; }
+
+
+/* ---------- 3. LAYOUT ---------- */
+.container {
+  width: min(100% - 3rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.section { padding-block: clamp(4rem, 9vw, 7rem); }
+
+.divider { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+
+/* ---------- 4. HEADER / NAV ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(229, 195, 164, 0.92);   /* same as --bg, slightly see-through */
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+}
+
+.nav__brand {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.nav__links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__links a {
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  padding-block: 0.25rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav__links a:hover,
+.nav__links a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--green);
+}
+
+.nav__toggle {
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 700px) {
+  .nav__toggle { display: block; }
+
+  .nav__links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem 1.5rem 1rem;
+  }
+  .nav__links.is-open { display: flex; }
+  .nav__links a { display: block; padding: 0.75rem 0; }
+}
+
+
+/* ---------- 5. BUTTONS ----------
+   Mustard is close in lightness to the peach background, so the primary
+   button gets a dark green border and dark text to keep it clearly visible. */
+.btn {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.85rem 1.6rem;
+  border: 1.5px solid var(--green);
+  border-radius: 4px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.btn--primary { background: var(--mustard); color: var(--text); }
+.btn--primary:hover { background: var(--green); color: #fff; }
+.btn--outline { background: transparent; color: var(--green); }
+.btn--outline:hover { background: var(--green); color: #fff; }
+
+
+/* ---------- 6. FOOTER ---------- */
+.site-footer {
+  background: var(--green);
+  color: var(--peach);
+  padding-block: 2.5rem;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.footer__links { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.footer__links a { color: var(--mustard); font-weight: 600; text-decoration: none; }
+.footer__links a:hover { color: #fff; }
+
+
+/* ---------- 7. ANIMATION ----------
+   Elements with class "reveal" fade up as they scroll into view.
+   Scoped under .js so that if JavaScript fails, content stays visible. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+
+/* ---------- 8. LANDING PAGE ---------- */
+
+.hero {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  overflow-x: clip;              /* keeps the photo's offset block from causing sideways scroll */
+}
+
+/* Two columns: text takes all the space left over ("1fr"), photo is as wide as the photo ("auto").
+   "gap" is the space between them: 3.5rem is about 1.5 cm. Make it smaller to tighten. */
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero__text h1 {
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
+  margin-bottom: 1.5rem;
+}
+
+/* Taglines now fill the whole text column, and so does the line between them */
+.hero__taglines { margin-bottom: 2rem; }
+
+.tagline {
+  font-family: var(--font-title);
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0;
+}
+.tagline + .tagline {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Photo: shown whole, with a warm taupe block offset behind it */
+.hero__photo {
+  position: relative;
+  width: 420px;                  /* change this number to resize the photo */
+}
+.hero__photo::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem -1.25rem -1.25rem 1.25rem;   /* top right bottom left */
+  background: var(--taupe);
+  border-radius: 4px;
+}
+.hero__photo img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Introduction: title on one line, text across the full width */
+.intro__body { margin-top: 1.5rem; }
+
+/* Stack to one column on tablets and phones */
+@media (max-width: 860px) {
+  .hero__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero__photo { width: min(calc(100% - 1.25rem), 364px); }
+}
+
+/* ---------- 9. ABOUT PAGE ---------- */
+
+/* Top of the page: photo on the left, bio on the right */
+.about-top {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Same look as the landing page photo: shown whole, taupe block behind it */
+.about__photo { position: relative; width: 340px; }
+.about__photo::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+  background: var(--taupe);
+  border-radius: 4px;
+}
+.about__photo img { position: relative; width: 100%; height: auto; border-radius: 4px; }
+
+/* One entry = one job, degree, or experience */
+.entries { margin-top: 2rem; }
+
+.entry {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.entry__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.entry__title { font-size: 1.3rem; margin: 0; }
+.entry__dates {
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0;
+}
+/* Stacks the dates and GPA, right-aligned with each other */
+.entry__meta {
+  margin-left: auto;      /* pushes the block to the right edge */
+  text-align: right;      /* right-aligns the lines inside the block */
+}
+
+/* On phones, drop under the title and align left instead */
+@media (max-width: 600px) {
+  .entry__meta { margin-left: 0; text-align: left; }
+}
+.entry__org { font-weight: 600; margin: 0.25rem 0 0.9rem; }
+.entry__list { margin: 0; padding-left: 1.25rem; }
+.entry__list li { margin-bottom: 0.5rem; }
+
+/* Skills and interests shown as small outlined labels */
+.skill-group { margin-top: 2rem; }
+.skill-group h3 { margin-bottom: 0.75rem; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+.tags li {
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--green);
+  border: 1.5px solid var(--green);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+}
+
+/* Highlights every placeholder in mustard so none get missed */
+.todo {
+  background: var(--mustard);
+  color: var(--text);
+  padding: 0 0.3em;
+  border-radius: 2px;
+}
+
+@media (max-width: 860px) {
+  .about-top { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about__photo { width: min(calc(100% - 1.25rem), 300px); }
+}
+
+/* ---------- 10. PROJECTS PAGE ---------- */
+
+/* The grid: 3 columns, so 6 projects make 2 rows of 3 */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 2rem;
+  margin-top: 3rem;
+}
+/* Phones get 2 columns (3 would be too small to read), and very small screens get 1 */
+@media (max-width: 640px) { .project-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; } }
+@media (max-width: 400px) { .project-grid { grid-template-columns: 1fr; } }
+
+/* The card is a <button> (so it works with a keyboard), reset to look like plain content */
+.project__card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.project__card:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; }
+
+/* Cover image: cropped to a square so every card matches */
+.project__media {
+  display: block;
+  overflow: hidden;          /* hides the edges when the image zooms on hover */
+  border-radius: 4px;
+}
+.project__media img {
+  width: 100%;
+  aspect-ratio: 1 / 1;       /* 1 / 1 = square. Change to 4 / 3 for a wider card */
+  object-fit: cover;
+  background: var(--taupe);  /* shows as a taupe box until you add your image */
+  transition: transform 0.5s ease;
+}
+.project__card:hover img,
+.project__card:focus-visible img { transform: scale(1.04); }
+
+/* Project name below the image */
+.project__name {
+  display: block;
+  width: fit-content;
+  margin-top: 0.9rem;
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--green);
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.2s ease;
+}
+.project__card:hover .project__name { border-bottom-color: var(--green); }
+
+/* The pop-up window */
+.project__dialog {
+  width: min(100% - 2rem, 860px);
+  max-height: min(90vh, 900px);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 0;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+.project__dialog::backdrop { background: rgba(23, 23, 23, 0.55); }
+.project__dialog[open] { animation: dialog-in 0.3s ease; }
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.project__dialog .eyebrow { font-size: 0.9rem; }
+.project__dialog h2 { margin-right: 3rem; }
+.project__dialog h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+.project__dialog .tags { margin-bottom: 0; }
+
+.dialog__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1.5px solid var(--green);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--green);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.dialog__close:hover { background: var(--green); color: #fff; }
+
+/* Image gallery inside the pop-up */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; height: auto; border-radius: 4px; background: var(--taupe); }
+.gallery figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; }
+
+/* Stop the page behind the pop-up from scrolling while it's open */
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project__dialog[open] { animation: none; }
+  .project__media img { transition: none; }
+}

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+  <meta name="robots" content="noindex">
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Eliana Shandalov</title>
+  <meta name="description" content="Selected academic, professional, and independent projects by Eliana Shandalov.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/projects.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER / NAVIGATION (identical on every page) ===== -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="nav__brand" href="index.html">Eliana Shandalov</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== PAGE TITLE ===== -->
+    <section class="section">
+      <div class="container">
+
+        <div class="reveal">
+          <p class="eyebrow">Selected work</p>
+          <h1>Projects</h1>
+          <p><span class="todo">[REPLACE: 1-2 sentences introducing your projects]</span></p>
+        </div>
+
+        <!-- ===== THE GRID: all six projects live inside this one div ===== -->
+        <div class="project-grid">
+
+
+          <!-- ################ PROJECT 1 : START ################ -->
+          <article class="project reveal">
+
+            <!-- The card shown on the page: cover image + name -->
+            <button class="project__card" type="button" data-dialog="project-1">
+              <span class="project__media">
+                <img src="images/project-1.jpg" alt="Cover image for Project Name 1">
+              </span>
+              <span class="project__name">Using ArcGIS to find relationships between air pollution, energy and data center placement in Texas. </span>
+            </button>
+
+            <!-- The pop-up with full details (opens when the card is clicked) -->
+            <dialog class="project__dialog" id="project-1" aria-labelledby="project-1-title">
+              <button class="dialog__close" type="button" aria-label="Close project details">×</button>
+
+              <p class="eyebrow">Academic Group Project</p>
+              <h2 id="project-1-title">Environmental Justice and Data Centers Analysis</h2>
+              <p>A spatial analysis of data center locations and and their impacts on surrounding communities (in terms of lung health, air quality, and social vulnerability, increasing electricity rates, and power plant placement).</p>
+
+              <h3>Objective</h3>
+              <p>Determine whether data centers are placed in areas that have higher air emissions, are more socially vulnerable, have higher rates of lung issues, are closer to power plants, and increase electricity rates.</p>
+
+              <h3>Methods and tools</h3>
+              <ul class="tags">
+                <li>ArcGIS</li>
+                <li>ArcPy</li>
+                <li>Model Builder</li>
+                <li>OLS Statistical Models</li>
+              </ul>
+
+              <h3>Key findings or outcomes</h3>
+              <p>There may may a correlation between data center placement and higher lung cancer rates, social vulnerability, higher emissions. There do not appear to be correlations between higher electricity rates and power plants localized around data centers.</p>
+
+              <h3>Images, maps, and charts</h3>
+              <div class="gallery">
+                <figure>
+                    <img src="images/project-1-figure-1.jpg" alt="[REPLACE: describe the image]">
+                  <figcaption>Sliding map comparison of three-variable OLS (excluding electricity rate and power plant hotspots) and five-variable OLS. Click the button below for the full version.</figcaption>
+                </figure>
+              </div>
+
+              <h3>Links and files</h3>
+             <a class="btn btn--primary" href="https://arcg.is/0yimWD1" download>View Story Map</a>
+            </dialog>
+
+          </article>
+          <!-- ################ PROJECT 1 : END ################ -->
+
+
+          <!-- ################ PROJECT 2 : START ################ -->
+          <article class="project reveal">
+
+            <!-- The card shown on the page: cover image + name -->
+            <button class="project__card" type="button" data-dialog="project-2">
+              <span class="project__media">
+                <img src="images/project-2.jpg" alt="Cover image for Project Name 2">
+              </span>
+              <span class="project__name">Project Name 2</span>
+            </button>
+
+            <!-- The pop-up with full details (opens when the card is clicked) -->
+            <dialog class="project__dialog" id="project-2" aria-labelledby="project-2-title">
+              <button class="dialog__close" type="button" aria-label="Close project details">×</button>
+
+              <p class="eyebrow"><span class="todo">[REPLACE: Academic / Professional / Independent]</span></p>
+              <h2 id="project-2-title">Project Name 2</h2>
+              <p><span class="todo">[REPLACE: 1-2 sentence description]</span></p>
+
+              <h3>Objective</h3>
+              <p><span class="todo">[REPLACE: what you set out to do or answer]</span></p>
+
+              <h3>Methods and tools</h3>
+              <ul class="tags">
+                <li><span class="todo">[REPLACE: tool or method]</span></li>
+              </ul>
+
+              <h3>Key findings or outcomes</h3>
+              <p><span class="todo">[REPLACE: what you found or produced, from your actual work]</span></p>
+
+              <h3>Images, maps, and charts</h3>
+              <div class="gallery">
+                <figure>
+                  <img src="images/project-2-figure-1.jpg" alt="[REPLACE: describe the image]">
+                  <figcaption><span class="todo">[REPLACE: caption]</span></figcaption>
+                </figure>
+              </div>
+
+              <h3>Links and files</h3>
+              <ul class="entry__list">
+                <li><a href="files/project-2.pdf" download>[REPLACE: Download the report (PDF)]</a></li>
+              </ul>
+            </dialog>
+
+          </article>
+          <!-- ################ PROJECT 2 : END ################ -->
+
+
+          <!-- ################ PROJECT 3 : START ################ -->
+          <article class="project reveal">
+
+            <!-- The card shown on the page: cover image + name -->
+            <button class="project__card" type="button" data-dialog="project-3">
+              <span class="project__media">
+                <img src="images/project-3.jpg" alt="Cover image for Project Name 3">
+              </span>
+              <span class="project__name">Project Name 3</span>
+            </button>
+
+            <!-- The pop-up with full details (opens when the card is clicked) -->
+            <dialog class="project__dialog" id="project-3" aria-labelledby="project-3-title">
+              <button class="dialog__close" type="button" aria-label="Close project details">×</button>
+
+              <p class="eyebrow"><span class="todo">[REPLACE: Academic / Professional / Independent]</span></p>
+              <h2 id="project-3-title">Project Name 3</h2>
+              <p><span class="todo">[REPLACE: 1-2 sentence description]</span></p>
+
+              <h3>Objective</h3>
+              <p><span class="todo">[REPLACE: what you set out to do or answer]</span></p>
+
+              <h3>Methods and tools</h3>
+              <ul class="tags">
+                <li><span class="todo">[REPLACE: tool or method]</span></li>
+              </ul>
+
+              <h3>Key findings or outcomes</h3>
+              <p><span class="todo">[REPLACE: what you found or produced, from your actual work]</span></p>
+
+              <h3>Images, maps, and charts</h3>
+              <div class="gallery">
+                <figure>
+                  <img src="images/project-3-figure-1.jpg" alt="[REPLACE: describe the image]">
+                  <figcaption><span class="todo">[REPLACE: caption]</span></figcaption>
+                </figure>
+              </div>
+
+              <h3>Links and files</h3>
+              <ul class="entry__list">
+                <li><a href="files/project-3.pdf" download>[REPLACE: Download the report (PDF)]</a></li>
+              </ul>
+            </dialog>
+
+          </article>
+          <!-- ################ PROJECT 3 : END ################ -->
+
+
+          <!-- ################ PROJECT 4 : START ################ -->
+          <article class="project reveal">
+
+            <!-- The card shown on the page: cover image + name -->
+            <button class="project__card" type="button" data-dialog="project-4">
+              <span class="project__media">
+                <img src="images/project-4.jpg" alt="Cover image for Project Name 4">
+              </span>
+              <span class="project__name">Project Name 4</span>
+            </button>
+
+            <!-- The pop-up with full details (opens when the card is clicked) -->
+            <dialog class="project__dialog" id="project-4" aria-labelledby="project-4-title">
+              <button class="dialog__close" type="button" aria-label="Close project details">×</button>
+
+              <p class="eyebrow"><span class="todo">[REPLACE: Academic / Professional / Independent]</span></p>
+              <h2 id="project-4-title">Project Name 4</h2>
+              <p><span class="todo">[REPLACE: 1-2 sentence description]</span></p>
+
+              <h3>Objective</h3>
+              <p><span class="todo">[REPLACE: what you set out to do or answer]</span></p>
+
+              <h3>Methods and tools</h3>
+              <ul class="tags">
+                <li><span class="todo">[REPLACE: tool or method]</span></li>
+              </ul>
+
+              <h3>Key findings or outcomes</h3>
+              <p><span class="todo">[REPLACE: what you found or produced, from your actual work]</span></p>
+
+              <h3>Images, maps, and charts</h3>
+              <div class="gallery">
+                <figure>
+                  <img src="images/project-4-figure-1.jpg" alt="[REPLACE: describe the image]">
+                  <figcaption><span class="todo">[REPLACE: caption]</span></figcaption>
+                </figure>
+              </div>
+
+              <h3>Links and files</h3>
+              <ul class="entry__list">
+                <li><a href="files/project-4.pdf" download>[REPLACE: Download the report (PDF)]</a></li>
+              </ul>
+            </dialog>
+
+          </article>
+          <!-- ################ PROJECT 4 : END ################ -->
+
+
+          <!-- ################ PROJECT 5 : START ################ -->
+          <article class="project reveal">
+
+            <!-- The card shown on the page: cover image + name -->
+            <button class="project__card" type="button" data-dialog="project-5">
+              <span class="project__media">
+                <img src="images/project-5.jpg" alt="Cover image for Project Name 5">
+              </span>
+              <span class="project__name">Project Name 5</span>
+            </button>
+
+            <!-- The pop-up with full details (opens when the card is clicked) -->
+            <dialog class="project__dialog" id="project-5" aria-labelledby="project-5-title">
+              <button class="dialog__close" type="button" aria-label="Close project details">×</button>
+
+              <p class="eyebrow"><span class="todo">[REPLACE: Academic / Professional / Independent]</span></p>
+              <h2 id="project-5-title">Project Name 5</h2>
+              <p><span class="todo">[REPLACE: 1-2 sentence description]</span></p>
+
+              <h3>Objective</h3>
+              <p><span class="todo">[REPLACE: what you set out to do or answer]</span></p>
+
+              <h3>Methods and tools</h3>
+              <ul class="tags">
+                <li><span class="todo">[REPLACE: tool or method]</span></li>
+              </ul>
+
+              <h3>Key findings or outcomes</h3>
+              <p><span class="todo">[REPLACE: what you found or produced, from your actual work]</span></p>
+
+              <h3>Images, maps, and charts</h3>
+              <div class="gallery">
+                <figure>
+                  <img src="images/project-5-figure-1.jpg" alt="[REPLACE: describe the image]">
+                  <figcaption><span class="todo">[REPLACE: caption]</span></figcaption>
+                </figure>
+              </div>
+
+              <h3>Links and files</h3>
+              <ul class="entry__list">
+                <li><a href="files/project-5.pdf" download>[REPLACE: Download the report (PDF)]</a></li>
+              </ul>
+            </dialog>
+
+          </article>
+          <!-- ################ PROJECT 5 : END ################ -->
+
+
+          <!-- ################ PROJECT 6 : START ################ -->
+          <article class="project reveal">
+
+            <!-- The card shown on the page: cover image + name -->
+            <button class="project__card" type="button" data-dialog="project-6">
+              <span class="project__media">
+                <img src="images/project-6.jpg" alt="Cover image for Project Name 6">
+              </span>
+              <span class="project__name">Project Name 6</span>
+            </button>
+
+            <!-- The pop-up with full details (opens when the card is clicked) -->
+            <dialog class="project__dialog" id="project-6" aria-labelledby="project-6-title">
+              <button class="dialog__close" type="button" aria-label="Close project details">×</button>
+
+              <p class="eyebrow"><span class="todo">[REPLACE: Academic / Professional / Independent]</span></p>
+              <h2 id="project-6-title">Project Name 6</h2>
+              <p><span class="todo">[REPLACE: 1-2 sentence description]</span></p>
+
+              <h3>Objective</h3>
+              <p><span class="todo">[REPLACE: what you set out to do or answer]</span></p>
+
+              <h3>Methods and tools</h3>
+              <ul class="tags">
+                <li><span class="todo">[REPLACE: tool or method]</span></li>
+              </ul>
+
+              <h3>Key findings or outcomes</h3>
+              <p><span class="todo">[REPLACE: what you found or produced, from your actual work]</span></p>
+
+              <h3>Images, maps, and charts</h3>
+              <div class="gallery">
+                <figure>
+                  <img src="images/project-6-figure-1.jpg" alt="[REPLACE: describe the image]">
+                  <figcaption><span class="todo">[REPLACE: caption]</span></figcaption>
+                </figure>
+              </div>
+
+              <h3>Links and files</h3>
+              <ul class="entry__list">
+                <li><a href="files/project-6.pdf" download>[REPLACE: Download the report (PDF)]</a></li>
+              </ul>
+            </dialog>
+
+          </article>
+          <!-- ################ PROJECT 6 : END ################ -->
+
+
+        </div> <!-- end of .project-grid -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER (identical on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <span>© <span id="year"></span> Eliana Shandalov</span>
+      <ul class="footer__links">
+        <!-- REPLACE: your real LinkedIn URL and email -->
+        <li><a href="https://www.linkedin.com/in/REPLACE-ME" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:REPLACE-ME@example.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
