@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Process | Eliana Shandalov</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="How Eliana Shandalov planned, designed, built, and published this portfolio website using AI tools.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== HEADER / NAVIGATION (identical on every page) ===== -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="nav__brand" href="index.html">Eliana Shandalov</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="process.html">Process</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== PAGE TITLE ===== -->
+    <section class="section">
+      <div class="container reveal">
+        <p class="eyebrow">Process</p>
+        <h1>How This Site was Built</h1>
+        <p>I built this portfolio with the help of AI assistants (Claude, by Anthropic and Chat GPT, by Open AI) as a way to turn an idea into a finished, published product. My goal was to improve my AI literacy before starting bigger projects that use these skills. I made the design and content decisions, and used the AI to plan, write, and explain the code in stages. This page walks through how that worked.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 01 THE STEPS ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">01</p>
+          <h2>The Steps</h2>
+        </div>
+
+        <div class="entries">
+
+          <!-- ################ STEP 1 : START ################ -->
+          <article class="entry reveal">
+            <div class="entry__head">
+              <h3 class="entry__title">Planning</h3>
+              <p class="entry__dates">Step 1</p>
+            </div>
+            <p>I started by describing my goals, my audience (recruiters in environmental consulting and renewable energy), the three pages (Home, About, Projects) I wanted, and the constraints: completely free to build and host, using HTML, CSS, and JavaScript. Before any code was written, Chat GPT proposed a site structure, file organization, and visual direction, and I reviewed and adjusted the plan.</p>
+          </article>
+          <!-- ################ STEP 1 : END ################ -->
+
+          <!-- ################ STEP 2 : START ################ -->
+          <article class="entry reveal">
+            <div class="entry__head">
+              <h3 class="entry__title">Design Direction</h3>
+              <p class="entry__dates">Step 2</p>
+            </div>
+            <p>I chose the look: an editorial layout with a warm peach-and-taupe background, dark green titles, a mustard accent, a serif display font for my name, and a clean sans-serif for body text. I shared color swatches and font examples as references and revised the design several times, including photo size, text width, and spacing.</p>
+          </article>
+          <!-- ################ STEP 2 : END ################ -->
+
+          <!-- ################ STEP 3 : START ################ -->
+          <article class="entry reveal">
+            <div class="entry__head">
+              <h3 class="entry__title">Building in Stages</h3>
+              <p class="entry__dates">Step 3</p>
+            </div>
+            <p>The site was built one piece at a time within Claude: shared styles and navigation, then the landing page, the About page, the Projects page, and the Process page. At each stage I asked for an explanation of what every file does and how the HTML (structure), CSS (appearance), and JavaScript (behavior) work together, so I could maintain and update the site myself.</p>
+          </article>
+          <!-- ################ STEP 3 : END ################ -->
+
+          <!-- ################ STEP 4 : START ################ -->
+          <article class="entry reveal">
+            <div class="entry__head">
+              <h3 class="entry__title">Writing the Content</h3>
+              <p class="entry__dates">Step 4</p>
+            </div>
+            <p>The content comes from my own education, experience, and project work. I told the AI not to invent experience, results, or project outcomes, and the site used clearly marked placeholders until I filled in each section with my own information.</p>
+          </article>
+          <!-- ################ STEP 4 : END ################ -->
+
+          <!-- ################ STEP 5 : START ################ -->
+          <article class="entry reveal">
+            <div class="entry__head">
+              <h3 class="entry__title">Testing and Debugging</h3>
+              <p class="entry__dates">Step 5</p>
+            </div>
+            <p>I previewed every change in the browser (Live Server) as I worked and fixed problems as they came up. Examples include a missing closing tag that broke one project's pop-up, a chart image that was being cropped on its card, and extra spacing in the Education section. I sent screenshots of code that weren't working to Claude and also compared them with the working code I had written.</p>
+          </article>
+          <!-- ################ STEP 5 : END ################ -->
+
+          <!-- ################ STEP 6 : START ################ -->
+          <article class="entry reveal">
+            <div class="entry__head">
+              <h3 class="entry__title">Publishing</h3>
+              <p class="entry__dates">Step 6</p>
+            </div>
+            <p>I set up a GitHub repository, committed my files with Git, and published the site for free with GitHub Pages. Along the way I fixed a repository naming and visibility issue and stopped Git from tracking a hidden macOS file. Updates now follow a simple routine: edit, commit, and push.</p>
+          </article>
+          <!-- ################ STEP 6 : END ################ -->
+
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 02 TOOLS ===== -->
+    <section class="section">
+      <div class="container reveal">
+        <p class="eyebrow">02</p>
+        <h2>Tools used</h2>
+        <ul class="tags">
+          <li>Claude</li>
+          <li>Chat GPT</li>            
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>VS (Visual Studio) Code</li>
+          <li>Live Server</li>
+          <li>Git</li>
+          <li>GitHub Desktop</li>
+          <li>GitHub Pages</li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 03 WORKING WITH AI ===== -->
+    <section class="section">
+      <div class="container reveal">
+        <p class="eyebrow">03</p>
+        <h2>How I worked with the AI</h2>
+        <ul class="entry__list">
+          <li><strong>Plan first.</strong> I asked for a proposed structure and design direction before any code.</li>
+          <li><strong>Understand every piece.</strong> I asked for explanations of each file so I could discuss and update the site confidently, and relied on previous coding knowledge to make changes.</li>
+          <li><strong>Iterate with specifics.</strong> I gave feedback using screenshots, color swatches, font samples, and exact changes I wanted.</li>
+          <li><strong>Keep it honest.</strong> I set a rule against invented experience or results, and checked content against my own materials.</li>
+          <li><strong>Test everything.</strong> I checked each change in the browser and debugged problems rather than assuming the output was right.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER (identical on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <span>© <span id="year"></span> Eliana Shandalov</span>
+      <ul class="footer__links">
+        <!-- REPLACE: your real LinkedIn URL and email -->
+        <li><a href="https://www.linkedin.com/in/eliana-shandalov-b223b5338" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:elianashandalov3@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
